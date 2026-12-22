@@ -1,0 +1,26 @@
+[project]
+name = "rag_chatbot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Subham Gupta", email = "gsubham2151@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "faiss-cpu>=1.16.1",
+    "google-genai>=3.12.0",
+    "langchain>=1.7.1",
+    "langchain-community>=0.4.2",
+    "langchain-google-genai>=4.6.1",
+    "pypdf>=7.4.2",
+    "python-dotenv>=1.2.4",
+    "tqdm>=4.70.2",
+]
+
+[project.scripts]
+chatapp = "chatapp:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
