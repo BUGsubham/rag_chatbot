@@ -3,6 +3,7 @@ from pypdf import PdfReader
 from tqdm import tqdm
 import os
 import json
+import re
 
 
 def extract_text(path: str | os.PathLike[str]) -> dict:
@@ -36,12 +37,25 @@ def extract_text(path: str | os.PathLike[str]) -> dict:
         page_text = page.extract_text()
         result['raw_text'] = result.get('raw_text', '') + page_text
 
+    print('Cleaning Text ....')
+    result['cleaned_text'] = clean_text(result['raw_text'])
+
     result['num_pages'] = len(pdf_reader.pages)
-    result['char_length'] = len(result['raw_text'])
     json_str = json.dumps(result)
 
     CACHE_FILE_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(CACHE_FILE_PATH, 'w') as f:
         _ = f.write(json_str)
     print('Extracted text saved to', str(CACHE_FILE_PATH))
-    return result     
+    return result   
+
+
+def clean_text(text: str) -> str:
+    cleaned = re.sub(r'\s+', ' ', text)
+    cleaned = re.sub(r'[\x00-\x1F\x7F]', '', cleaned)
+
+    return cleaned.strip()
+
+
+
+

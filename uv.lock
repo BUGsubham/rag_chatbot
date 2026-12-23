@@ -430,33 +430,6 @@ wheels = [
 ]
 
 [[package]]
-name = "chatapp"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "faiss-cpu" },
-    { name = "google-genai" },
-    { name = "langchain" },
-    { name = "langchain-community" },
-    { name = "langchain-google-genai" },
-    { name = "pypdf" },
-    { name = "python-dotenv" },
-    { name = "tqdm" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "faiss-cpu", specifier = ">=1.16.1" },
-    { name = "google-genai", specifier = ">=3.12.0" },
-    { name = "langchain", specifier = ">=1.7.1" },
-    { name = "langchain-community", specifier = ">=0.4.2" },
-    { name = "langchain-google-genai", specifier = ">=4.6.1" },
-    { name = "pypdf", specifier = ">=7.4.2" },
-    { name = "python-dotenv", specifier = ">=1.2.4" },
-    { name = "tqdm", specifier = ">=4.70.2" },
-]
-
-[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1701,6 +1674,33 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/eb/d7/b00074526c27e4fb2076a4d8e749c9647b8124ca21b2429f9bb8d67e6db1/pyyaml-6.0.5-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:ac872f477d3bc86414a25276fa040f2845e90436b9d1ab1615a59e67435b88df", size = 846283, upload-time = "2026-12-15T00:32:37.545Z" },
     { url = "https://files.pythonhosted.org/packages/26/16/4ac78656daf5b8882e19d779e85039bc70869a01ef8d855f9c7caf9d0319/pyyaml-6.0.5-cp315-cp315t-win_amd64.whl", hash = "sha256:0ca525bb8f626a083c253ec7ce5ab1df26e9452055511fab49b936b080a012fd", size = 163718, upload-time = "2026-12-15T00:32:38.68Z" },
     { url = "https://files.pythonhosted.org/packages/bb/39/75ea031221bd3a4529c1004e500591678965377152abb2c6fd6a6d8cbf26/pyyaml-6.0.5-cp315-cp315t-win_arm64.whl", hash = "sha256:36eb9133875df9c67a76d2896f6ca8bfd02202e7b1b133ded8986c585e7a02a3", size = 157506, upload-time = "2026-12-15T00:32:39.681Z" },
+]
+
+[[package]]
+name = "rag-chatbot"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "faiss-cpu" },
+    { name = "google-genai" },
+    { name = "langchain" },
+    { name = "langchain-community" },
+    { name = "langchain-google-genai" },
+    { name = "pypdf" },
+    { name = "python-dotenv" },
+    { name = "tqdm" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "faiss-cpu", specifier = ">=1.16.1" },
+    { name = "google-genai", specifier = ">=3.12.0" },
+    { name = "langchain", specifier = ">=1.7.1" },
+    { name = "langchain-community", specifier = ">=0.4.2" },
+    { name = "langchain-google-genai", specifier = ">=4.6.1" },
+    { name = "pypdf", specifier = ">=7.4.2" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "tqdm", specifier = ">=4.70.2" },
 ]
 
 [[package]]
